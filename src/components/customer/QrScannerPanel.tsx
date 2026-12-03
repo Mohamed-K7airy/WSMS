@@ -141,7 +141,7 @@ export function QrScannerPanel({
         </div>
         <CardTitle>امسح رمز QR الخاص بطاولتك</CardTitle>
         <CardDescription>
-          استخدم كاميرا الجهاز أو اكتب الرمز المطبوع على الطاولة (مثال: QR-T01 إلى QR-T08).
+          استخدم كاميرا الجهاز أو اكتب الرمز المطبوع على الطاولة (مثال: QR-T01).
         </CardDescription>
       </CardHeader>
 

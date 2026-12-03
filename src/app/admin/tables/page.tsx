@@ -61,7 +61,7 @@ export default function AdminTablesPage() {
     const origin =
       typeof window !== "undefined"
         ? window.location.origin
-        : process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
+        : process.env.NEXT_PUBLIC_APP_URL || "";
     const scanUrl = `${origin}/scan/${encodeURIComponent(table.qrCode)}`;
 
     try {
@@ -111,7 +111,9 @@ export default function AdminTablesPage() {
 
   function copyScanLink(qrCode: string) {
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "http://localhost:3001";
+      typeof window !== "undefined"
+        ? window.location.origin
+        : process.env.NEXT_PUBLIC_APP_URL || "";
     const url = `${origin}/scan/${encodeURIComponent(qrCode)}`;
     navigator.clipboard.writeText(url);
     toast.success("تم نسخ رابط مسح الطاولة بنجاح.");

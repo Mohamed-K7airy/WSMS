@@ -86,13 +86,6 @@ function LoginFormContent() {
     }
   }
 
-  function fillDemo(demoEmail: string, demoPassword: string) {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setFieldErrors({});
-    setSummaryErrors([]);
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
@@ -139,7 +132,7 @@ function LoginFormContent() {
                     type="email"
                     dir="ltr"
                     autoComplete="email"
-                    placeholder="name@swms.com"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     aria-invalid={Boolean(fieldErrors.email)}
@@ -177,31 +170,7 @@ function LoginFormContent() {
                 </Button>
               </form>
 
-              <div className="border-t border-border pt-4 space-y-2.5">
-                <p className="text-xs font-semibold text-muted-foreground">
-                  حسابات التجربة الجاهزة
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => fillDemo("admin@swms.com", "Admin@123")}
-                  >
-                    تعبئة حساب الأدمن
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => fillDemo("customer@swms.com", "Customer@123")}
-                  >
-                    تعبئة حساب العميل
-                  </Button>
-                </div>
-              </div>
-
-              <p className="text-center text-sm text-muted-foreground pt-1">
+              <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
                 عميل جديد؟{" "}
                 <Link
                   href={nextPath ? `/register?next=${encodeURIComponent(nextPath)}` : "/register"}

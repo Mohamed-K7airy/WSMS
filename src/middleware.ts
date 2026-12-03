@@ -4,9 +4,13 @@ import { jwtVerify } from "jose";
 const AUTH_COOKIE_NAME = "swms_session";
 
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET ||
-    "swms-dev-fallback-secret-change-in-production-2026";
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("JWT_SECRET environment variable is required in production.");
+    }
+    return new TextEncoder().encode("swms-dev-local-only-secret");
+  }
   return new TextEncoder().encode(secret);
 }
 

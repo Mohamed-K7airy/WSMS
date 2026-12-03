@@ -87,7 +87,7 @@ export default async function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground">
                 <ShieldCheck size={16} weight="regular" aria-hidden="true" className="text-primary" />
-                <span>نظام إدارة مساحة العمل الذكية -- الإصدار 1.5</span>
+                <span>نظام إدارة مساحة العمل الذكية</span>
               </div>
 
               <h1 className="font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl text-foreground">
@@ -208,7 +208,7 @@ export default async function HomePage() {
 
       <footer className="border-t border-border bg-card py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-muted-foreground sm:flex-row sm:px-6">
-          <p>نظام إدارة مساحة العمل الذكية (SWMS) -- مشروع هندسة ومعمارية البرمجيات</p>
+          <p>نظام إدارة مساحة العمل الذكية (SWMS) • جميع الحقوق محفوظة</p>
           <p>منصة مركزية للأدمن والعملاء</p>
         </div>
       </footer>

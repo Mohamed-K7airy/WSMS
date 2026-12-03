@@ -18,7 +18,10 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "نظام إدارة مساحة العمل الذكية | SWMS",
+  title: {
+    default: "SWMS",
+    template: "%s | SWMS",
+  },
   description:
     "منصة رقمية متكاملة لإدارة طاولات مساحة العمل وجلسات العملاء برموز QR وطلبات المشروبات والمأكولات والفوترة النسبية بالساعة وتأكيد الدفع النقدي.",
 };
