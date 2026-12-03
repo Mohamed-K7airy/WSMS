@@ -46,17 +46,18 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border glass-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
               <Desk size={20} weight="regular" aria-hidden="true" />
             </span>
-            <span className="font-display text-lg font-bold tracking-tight">
-              نظام إدارة مساحة العمل
+            <span className="font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
+              <span className="sm:hidden">SWMS</span>
+              <span className="hidden sm:inline">نظام إدارة مساحة العمل</span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <ThemeToggle />
             {user ? (
               <Button asChild size="sm">
@@ -118,7 +119,7 @@ export default async function HomePage() {
                       </Link>
                     </Button>
                     <Button asChild size="lg" variant="outline">
-                      <Link href="/login">تسجيل الدخول (عميل / أدمن)</Link>
+                      <Link href="/login">تسجيل الدخول</Link>
                     </Button>
                   </>
                 )}

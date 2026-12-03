@@ -109,7 +109,7 @@ function LoginFormContent() {
               تسجيل الدخول للنظام
             </h1>
             <p className="text-sm text-muted-foreground">
-              الدخول إلى بوابة العميل أو لوحة تحكم مسؤول مساحة العمل.
+              أدخل بيانات حسابك للمتابعة في مساحة العمل.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ function LoginFormContent() {
             <CardHeader>
               <CardTitle>بيانات الحساب</CardTitle>
               <CardDescription>
-                يتم التعرف على نوع الحساب (أدمن أو عميل) تلقائيا عند الدخول.
+                أدخل البريد الإلكتروني وكلمة المرور للمتابعة.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
