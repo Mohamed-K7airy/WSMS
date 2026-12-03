@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design System Master Tokens (from design-system/smart-workspace-management-system/MASTER.md) */
+:root {
+  --color-primary: #2563eb;
+  --color-on-primary: #ffffff;
+  --color-secondary: #1d4ed8;
+  --color-on-secondary: #ffffff;
+  --color-accent: #c2410c;
+  --color-on-accent: #ffffff;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-muted: #eef2f6;
+  --color-muted-foreground: #475569;
+  --color-border: #e2e8f0;
+  --color-destructive: #dc2626;
+  --color-on-destructive: #ffffff;
+  --color-ring: #2563eb;
+
+  /* Semantic Status Surfaces (Light) */
+  --status-success-bg: #ecfdf5;
+  --status-success-fg: #065f46;
+  --status-success-border: #a7f3d0;
+
+  --status-warning-bg: #fffbeb;
+  --status-warning-fg: #92400e;
+  --status-warning-border: #fde68a;
+
+  --status-info-bg: #eff6ff;
+  --status-info-fg: #1e40af;
+  --status-info-border: #bfdbfe;
+
+  --status-danger-bg: #fef2f2;
+  --status-danger-fg: #991b1b;
+  --status-danger-border: #fecaca;
+}
+
+.dark {
+  --color-primary: #3b82f6;
+  --color-on-primary: #ffffff;
+  --color-secondary: #60a5fa;
+  --color-on-secondary: #0f172a;
+  --color-accent: #f97316;
+  --color-on-accent: #0f172a;
+  --color-background: #0b1120;
+  --color-foreground: #f8fafc;
+  --color-card: #111827;
+  --color-card-foreground: #f8fafc;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #334155;
+  --color-destructive: #ef4444;
+  --color-on-destructive: #ffffff;
+  --color-ring: #60a5fa;
+
+  /* Semantic Status Surfaces (Dark) */
+  --status-success-bg: #064e3b;
+  --status-success-fg: #6ee7b7;
+  --status-success-border: #047857;
+
+  --status-warning-bg: #78350f;
+  --status-warning-fg: #fcd34d;
+  --status-warning-border: #b45309;
+
+  --status-info-bg: #1e3a8a;
+  --status-info-fg: #93c5fd;
+  --status-info-border: #1d4ed8;
+
+  --status-danger-bg: #7f1d1d;
+  --status-danger-fg: #fca5a5;
+  --status-danger-border: #b91c1c;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-destructive: var(--color-destructive);
+  --color-on-destructive: var(--color-on-destructive);
+  --color-ring: var(--color-ring);
+
+  --font-sans: var(--font-ibm-arabic), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cairo), var(--font-ibm-arabic), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-cairo), var(--font-ibm-arabic), ui-sans-serif, sans-serif;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Tabular numbers for live timers, EGP amounts, and IDs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted glass surface for sticky navbars & modals */
+.glass-surface {
+  background-color: color-mix(in srgb, var(--color-card) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Accessible keyboard focus styling */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print rules for QR code cards */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-qr-area,
+  .printable-qr-area * {
+    visibility: visible;
+  }
+  .printable-qr-area {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
