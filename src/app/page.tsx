@@ -4,13 +4,12 @@ import {
   Timer,
   Coffee,
   Receipt,
-  ShieldCheck,
   ArrowLeft,
-  Desk,
 } from "@phosphor-icons/react/dist/ssr";
 import { getAuthUser } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BrandLogo, BrandMark } from "@/components/shared/BrandLogo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 export default async function HomePage() {
@@ -47,14 +46,8 @@ export default async function HomePage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border glass-surface">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
-              <Desk size={20} weight="regular" aria-hidden="true" />
-            </span>
-            <span className="font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
-              <span className="sm:hidden">SWMS</span>
-              <span className="hidden sm:inline">نظام إدارة مساحة العمل</span>
-            </span>
+          <Link href="/" className="min-w-0">
+            <BrandLogo title="نظام إدارة مساحة العمل" mobileTitle="SWMS" />
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
@@ -83,17 +76,13 @@ export default async function HomePage() {
       </header>
 
       <main className="flex-1">
-        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground">
-                <ShieldCheck size={16} weight="regular" aria-hidden="true" className="text-primary" />
-                <span>نظام إدارة مساحة العمل الذكية</span>
-              </div>
-
-              <h1 className="font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl text-foreground">
-                إدارة احترافية لجلسات العمل والطلبات والفوترة في منصة واحدة.
-              </h1>
+        <section className="hero-ambient">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <h1 className="font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl text-foreground">
+                  إدارة احترافية لجلسات العمل والطلبات والفوترة في منصة واحدة.
+                </h1>
 
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 استبدل الحسابات اليدوية والانتظار بنظام مركزي يعتمد على مسح رموز QR للطاولات،
@@ -172,6 +161,7 @@ export default async function HomePage() {
               </Card>
             </div>
           </div>
+          </div>
         </section>
 
         <section className="border-t border-border bg-muted/30 py-14">
@@ -209,7 +199,10 @@ export default async function HomePage() {
 
       <footer className="border-t border-border bg-card py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-muted-foreground sm:flex-row sm:px-6">
-          <p>نظام إدارة مساحة العمل الذكية (SWMS) • جميع الحقوق محفوظة</p>
+          <div className="flex items-center gap-2">
+            <BrandMark size="sm" className="h-6 w-6" />
+            <p>نظام إدارة مساحة العمل الذكية (SWMS) • جميع الحقوق محفوظة</p>
+          </div>
           <p>منصة مركزية للأدمن والعملاء</p>
         </div>
       </footer>

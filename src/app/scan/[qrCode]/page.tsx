@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { QrCode, ArrowLeft, WarningCircle, Desk } from "@phosphor-icons/react";
+import { QrCode, ArrowLeft, WarningCircle } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
@@ -91,16 +92,13 @@ export default function ScanQrLandingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-on-primary">
-            <Desk size={18} weight="regular" aria-hidden="true" />
-          </span>
-          <span className="font-display text-base font-bold">نظام إدارة مساحة العمل</span>
+        <Link href="/">
+          <BrandLogo size="sm" title="نظام إدارة مساحة العمل" mobileTitle="SWMS" />
         </Link>
         <ThemeToggle />
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
+      <main className="hero-ambient flex flex-1 items-center justify-center px-4 py-10">
         <Card className="w-full max-w-md">
           <CardHeader>
             <div className="flex items-center gap-2 text-primary mb-1">

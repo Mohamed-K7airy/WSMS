@@ -17,62 +17,67 @@
 
 ### Color Palette (Light & Dark Mode Parity)
 
-#### Light Mode Tokens (Default)
+#### Light Mode Tokens (Default — Sleek Monochrome Obsidian + Amber Gold)
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#2563EB` | `--color-primary` |
+| Primary | `#18181B` | `--color-primary` |
 | On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#1D4ED8` | `--color-secondary` |
+| Secondary | `#27272A` | `--color-secondary` |
 | On Secondary | `#FFFFFF` | `--color-on-secondary` |
-| Accent/CTA | `#C2410C` | `--color-accent` |
+| Accent/CTA | `#B45309` | `--color-accent` |
 | On Accent/CTA | `#FFFFFF` | `--color-on-accent` |
-| Background | `#F8FAFC` | `--color-background` |
-| Foreground | `#0F172A` | `--color-foreground` |
+| Background | `#FAFAFA` | `--color-background` |
+| Foreground | `#09090B` | `--color-foreground` |
 | Card | `#FFFFFF` | `--color-card` |
-| Card Foreground | `#0F172A` | `--color-card-foreground` |
-| Muted | `#EEF2F6` | `--color-muted` |
-| Muted Foreground | `#475569` | `--color-muted-foreground` |
-| Border | `#E2E8F0` | `--color-border` |
+| Card Foreground | `#09090B` | `--color-card-foreground` |
+| Muted | `#F4F4F5` | `--color-muted` |
+| Muted Foreground | `#52525B` | `--color-muted-foreground` |
+| Border | `#E4E4E7` | `--color-border` |
 | Destructive | `#DC2626` | `--color-destructive` |
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#2563EB` | `--color-ring` |
+| Ring | `#18181B` | `--color-ring` |
 
-#### Dark Mode Tokens (`class="dark"`)
+#### Dark Mode Tokens (`class="dark"` — True Obsidian Carbon)
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#3B82F6` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#60A5FA` | `--color-secondary` |
-| On Secondary | `#0F172A` | `--color-on-secondary` |
-| Accent/CTA | `#F97316` | `--color-accent` |
-| On Accent/CTA | `#0F172A` | `--color-on-accent` |
-| Background | `#0B1120` | `--color-background` |
-| Foreground | `#F8FAFC` | `--color-foreground` |
-| Card | `#111827` | `--color-card` |
-| Card Foreground | `#F8FAFC` | `--color-card-foreground` |
-| Muted | `#1E293B` | `--color-muted` |
-| Muted Foreground | `#94A3B8` | `--color-muted-foreground` |
-| Border | `#334155` | `--color-border` |
-| Destructive | `#EF4444` | `--color-destructive` |
-| On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#60A5FA` | `--color-ring` |
+| Primary | `#FAFAFA` | `--color-primary` |
+| On Primary | `#09090B` | `--color-on-primary` |
+| Secondary | `#D4D4D8` | `--color-secondary` |
+| On Secondary | `#09090B` | `--color-on-secondary` |
+| Accent/CTA | `#F59E0B` | `--color-accent` |
+| On Accent/CTA | `#09090B` | `--color-on-accent` |
+| Background | `#09090B` | `--color-background` |
+| Foreground | `#FAFAFA` | `--color-foreground` |
+| Card | `#111114` | `--color-card` |
+| Card Foreground | `#FAFAFA` | `--color-card-foreground` |
+| Muted | `#1C1C21` | `--color-muted` |
+| Muted Foreground | `#A1A1AA` | `--color-muted-foreground` |
+| Border | `#27272A` | `--color-border` |
+| Destructive | `#F87171` | `--color-destructive` |
+| On Destructive | `#180808` | `--color-on-destructive` |
+| Ring | `#F59E0B` | `--color-ring` |
 
 #### Semantic Status Tokens (Never rely on color alone; always pair with text label + Phosphor icon)
 | Domain Status | Light Bg / Text | Dark Bg / Text |
 |---------------|-----------------|----------------|
-| Available / Active / Delivered / Confirmed | `#ECFDF5` / `#065F46` | `#064E3B` / `#6EE7B7` |
-| Pending / Preparing | `#FFFBEB` / `#92400E` | `#78350F` / `#FCD34D` |
-| Ready (Order) / Occupied (Table) | `#EFF6FF` / `#1E40AF` | `#1E3A8A` / `#93C5FD` |
-| Rejected / Cancelled | `#FEF2F2` / `#991B1B` | `#7F1D1D` / `#FCA5A5` |
+| Available / Active / Delivered / Confirmed | `#ECFDF5` / `#065F46` | `#052E16` / `#4ADE80` |
+| Pending / Preparing | `#FFFBEB` / `#92400E` | `#332006` / `#FBBF24` |
+| Ready (Order) / Occupied (Table) | `#F0F9FF` / `#075985` | `#0C2D42` / `#7DD3FC` |
+| Rejected / Cancelled | `#FEF2F2` / `#991B1B` | `#350F12` / `#FCA5A5` |
 
-**Color Notes:** Trust blue (`#2563EB`) + warm copper-orange CTA (`#C2410C` light / `#F97316` dark) tuned for WCAG AA >= 4.5:1 text contrast in both themes.
+**Color Notes:** Sleek Monochrome Obsidian (`#18181B` light / `#FAFAFA` dark) + Refined Amber Gold CTA (`#B45309` light / `#F59E0B` dark) over Crisp Pure Neutral (`#FAFAFA`) and True Obsidian Carbon (`#09090B`) surfaces, tuned for WCAG AA >= 4.5:1 text contrast in both themes.
 
 ### Typography (Arabic RTL-First)
 
-- **Display / Heading Font:** Cairo (Weights 500, 600, 700, 800 -- Arabic + Latin)
-- **UI & Body Font:** IBM Plex Sans Arabic (Weights 300-700 -- crisp Arabic dashboard & portal readability)
-- **Numbers & Timers Font:** Cairo (`font-variant-numeric: tabular-nums` with `dir="ltr"` for timers and QR codes -- clean geometric numerals without slashed zeros)
+- **Display / Heading Font:** Alexandria (Weights 500, 600, 700, 800 -- modern geometric Arabic + Latin)
+- **UI & Body Font:** Readex Pro (Weights 300-700 -- crisp geometric Arabic interface readability)
+- **Numbers & Timers Font:** Alexandria (`font-variant-numeric: tabular-nums` with `dir="ltr"` for timers and QR codes)
 - **Direction:** Full RTL (`lang="ar" dir="rtl"`) across all layouts, sidebars, drawers, tables, and modals.
+
+### Brand Mark & Logo
+
+- **Reusable Component:** `src/components/shared/BrandLogo.tsx` (`<BrandLogo />` lockup & `<BrandMark />` emblem) + `src/app/icon.svg` favicon.
+- **Visual Motif:** Obsidian charcoal rounded tile combining a crisp pure-white QR finder square, luminous amber-gold live-session beacon (`#F59E0B`), and an architectural workspace desk (`#FAFAFA`).
 
 ### Iconography (Strict Zero-Emoji Rule)
 

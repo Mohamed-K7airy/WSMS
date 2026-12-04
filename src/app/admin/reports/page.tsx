@@ -239,7 +239,7 @@ export default function AdminReportsPage() {
               <CardHeader>
                 <CardTitle>تطور الإيراد اليومي ({days} يوما)</CardTitle>
                 <CardDescription>
-                  مقارنة إيراد ساعات الجلسات (أزرق متصل) بإيراد الطلبات (برتقالي متقطع).
+                  مقارنة إيراد ساعات الجلسات (خط متصل) بإيراد الطلبات (ذهبي عنبري متقطع).
                 </CardDescription>
               </CardHeader>
               <CardContent className="h-72" dir="ltr">
@@ -267,8 +267,8 @@ export default function AdminReportsPage() {
                       type="monotone"
                       dataKey="sessionRevenue"
                       name="إيراد الجلسات (ج.م)"
-                      stroke="#2563EB"
-                      fill="#2563EB"
+                      stroke="var(--color-primary)"
+                      fill="var(--color-primary)"
                       fillOpacity={0.18}
                       strokeWidth={2}
                     />
@@ -276,10 +276,10 @@ export default function AdminReportsPage() {
                       type="monotone"
                       dataKey="ordersRevenue"
                       name="إيراد الطلبات (ج.م)"
-                      stroke="#C2410C"
+                      stroke="var(--color-accent)"
                       strokeDasharray="5 4"
-                      fill="#C2410C"
-                      fillOpacity={0.14}
+                      fill="var(--color-accent)"
+                      fillOpacity={0.15}
                       strokeWidth={2}
                     />
                   </AreaChart>
@@ -324,7 +324,7 @@ export default function AdminReportsPage() {
                       <Bar
                         dataKey="revenue"
                         name="الإيراد (ج.م)"
-                        fill="#2563EB"
+                        fill="var(--color-primary)"
                         radius={[0, 6, 6, 0]}
                       />
                     </BarChart>

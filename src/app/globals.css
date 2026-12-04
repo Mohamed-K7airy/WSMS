@@ -2,24 +2,24 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design System Master Tokens (from design-system/smart-workspace-management-system/MASTER.md) */
+/* Design System Master Tokens — Sleek Monochrome Obsidian + Amber Gold */
 :root {
-  --color-primary: #2563eb;
+  --color-primary: #18181b;
   --color-on-primary: #ffffff;
-  --color-secondary: #1d4ed8;
+  --color-secondary: #27272a;
   --color-on-secondary: #ffffff;
-  --color-accent: #c2410c;
+  --color-accent: #b45309;
   --color-on-accent: #ffffff;
-  --color-background: #f8fafc;
-  --color-foreground: #0f172a;
+  --color-background: #fafafa;
+  --color-foreground: #09090b;
   --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
-  --color-muted: #eef2f6;
-  --color-muted-foreground: #475569;
-  --color-border: #e2e8f0;
+  --color-card-foreground: #09090b;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #52525b;
+  --color-border: #e4e4e7;
   --color-destructive: #dc2626;
   --color-on-destructive: #ffffff;
-  --color-ring: #2563eb;
+  --color-ring: #18181b;
 
   /* Semantic Status Surfaces (Light) */
   --status-success-bg: #ecfdf5;
@@ -30,9 +30,9 @@
   --status-warning-fg: #92400e;
   --status-warning-border: #fde68a;
 
-  --status-info-bg: #eff6ff;
-  --status-info-fg: #1e40af;
-  --status-info-border: #bfdbfe;
+  --status-info-bg: #f0f9ff;
+  --status-info-fg: #075985;
+  --status-info-border: #bae6fd;
 
   --status-danger-bg: #fef2f2;
   --status-danger-fg: #991b1b;
@@ -40,39 +40,39 @@
 }
 
 .dark {
-  --color-primary: #3b82f6;
-  --color-on-primary: #ffffff;
-  --color-secondary: #60a5fa;
-  --color-on-secondary: #0f172a;
-  --color-accent: #f97316;
-  --color-on-accent: #0f172a;
-  --color-background: #0b1120;
-  --color-foreground: #f8fafc;
-  --color-card: #111827;
-  --color-card-foreground: #f8fafc;
-  --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
-  --color-border: #334155;
-  --color-destructive: #ef4444;
-  --color-on-destructive: #ffffff;
-  --color-ring: #60a5fa;
+  --color-primary: #fafafa;
+  --color-on-primary: #09090b;
+  --color-secondary: #d4d4d8;
+  --color-on-secondary: #09090b;
+  --color-accent: #f59e0b;
+  --color-on-accent: #09090b;
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-card: #111114;
+  --color-card-foreground: #fafafa;
+  --color-muted: #1c1c21;
+  --color-muted-foreground: #a1a1aa;
+  --color-border: #27272a;
+  --color-destructive: #f87171;
+  --color-on-destructive: #180808;
+  --color-ring: #f59e0b;
 
   /* Semantic Status Surfaces (Dark) */
-  --status-success-bg: #064e3b;
-  --status-success-fg: #6ee7b7;
-  --status-success-border: #047857;
+  --status-success-bg: #052e16;
+  --status-success-fg: #4ade80;
+  --status-success-border: #166534;
 
-  --status-warning-bg: #78350f;
-  --status-warning-fg: #fcd34d;
-  --status-warning-border: #b45309;
+  --status-warning-bg: #332006;
+  --status-warning-fg: #fbbf24;
+  --status-warning-border: #78350f;
 
-  --status-info-bg: #1e3a8a;
-  --status-info-fg: #93c5fd;
-  --status-info-border: #1d4ed8;
+  --status-info-bg: #0c2d42;
+  --status-info-fg: #7dd3fc;
+  --status-info-border: #155e75;
 
-  --status-danger-bg: #7f1d1d;
+  --status-danger-bg: #350f12;
   --status-danger-fg: #fca5a5;
-  --status-danger-border: #b91c1c;
+  --status-danger-border: #7f1d1d;
 }
 
 @theme inline {
@@ -93,9 +93,9 @@
   --color-on-destructive: var(--color-on-destructive);
   --color-ring: var(--color-ring);
 
-  --font-sans: var(--font-ibm-arabic), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cairo), var(--font-ibm-arabic), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-cairo), var(--font-ibm-arabic), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-readex), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-alexandria), var(--font-readex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-alexandria), var(--font-readex), ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -109,6 +109,37 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+/* Themed browser surfaces: selection, caret, scrollbar */
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  color: var(--color-foreground);
+}
+
+input,
+textarea {
+  caret-color: var(--color-accent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-muted-foreground);
 }
 
 /* Tabular numbers for live timers, EGP amounts, and IDs */
@@ -121,6 +152,21 @@ body {
   background-color: color-mix(in srgb, var(--color-card) 86%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle architectural amber & monochrome highlight for landing & auth surfaces */
+.hero-ambient {
+  background-image:
+    radial-gradient(
+      560px circle at 18% 12%,
+      color-mix(in srgb, var(--color-accent) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      520px circle at 84% 26%,
+      color-mix(in srgb, var(--color-foreground) 4%, transparent),
+      transparent 72%
+    );
 }
 
 /* Accessible keyboard focus styling */
@@ -157,6 +203,6 @@ body {
     align-items: center;
     justify-content: center;
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #09090b !important;
   }
 }

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Desk,
   SquaresFour,
   UsersThree,
   QrCode,
@@ -23,6 +22,7 @@ import { apiFetch } from "@/lib/api-client";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
 import { useNotificationsStore } from "@/store/notifications.store";
 import { AdminNotificationsMenu } from "@/components/admin/AdminNotificationsMenu";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -65,18 +65,12 @@ export function AdminShell({
     <div className="min-h-screen flex bg-background text-foreground">
       {/* القائمة الجانبية لسطح المكتب (يمين في RTL) */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col border-l border-border bg-card shrink-0">
-        <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary">
-            <Desk size={20} weight="regular" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="font-display text-base font-bold leading-none">
-              لوحة تحكم الأدمن
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-1">
-              إدارة مساحة العمل الذكية
-            </p>
-          </div>
+        <div className="flex h-16 items-center border-b border-border px-5">
+          <BrandLogo
+            title="لوحة تحكم الأدمن"
+            mobileTitle="لوحة تحكم الأدمن"
+            subtitle="SWMS • إدارة مساحة العمل"
+          />
         </div>
 
         <nav aria-label="قائمة تنقل الأدمن" className="flex-1 space-y-1 p-3">
@@ -127,14 +121,16 @@ export function AdminShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="fixed inset-y-0 right-0 w-72 bg-card border-l border-border flex flex-col z-50">
             <div className="flex h-16 items-center justify-between border-b border-border px-4">
-              <span className="font-display text-base font-bold">
-                لوحة تحكم الأدمن
-              </span>
+              <BrandLogo
+                size="sm"
+                title="لوحة تحكم الأدمن"
+                mobileTitle="لوحة تحكم الأدمن"
+              />
               <button
                 type="button"
                 aria-label="إغلاق القائمة"

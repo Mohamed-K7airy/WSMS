@@ -23,11 +23,11 @@
 
 ### Typography Overrides
 
-- Use `Inter` (SemiBold 600) for all dashboard headings and table headers; use `JetBrains Mono` (`tabular-nums`) for session durations, EGP bills, and IDs.
+- Use `Alexandria` (SemiBold 600 / Bold 700) for dashboard headings, table headers, and `tabular-nums` KPIs, durations, EGP bills, and IDs; use `Readex Pro` for body text and dense operational rows.
 
 ### Color Overrides
 
-- **Strategy:** Neutral slate surfaces in Light and Dark mode with semantic status badges (Emerald/Amber/Blue/Red) always paired with text labels and Phosphor icons.
+- **Strategy:** Pure Neutral (`#FAFAFA`) and True Obsidian Carbon (`#09090B`) surfaces with Monochrome Obsidian (`#18181B` / `#FAFAFA`) primary accents, Amber Gold (`#B45309` / `#F59E0B`) CTAs, and semantic status badges (Emerald/Amber/Sky/Crimson) always paired with text labels and Phosphor icons.
 
 ### Component Overrides
 

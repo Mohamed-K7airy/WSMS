@@ -3,13 +3,14 @@
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Desk, UserPlus, ArrowRight } from "@phosphor-icons/react";
+import { UserPlus, ArrowRight } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BrandMark } from "@/components/shared/BrandLogo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { ErrorSummary, ErrorSummaryItem } from "@/components/shared/ErrorSummary";
 
@@ -106,12 +107,10 @@ function RegisterFormContent() {
         <ThemeToggle />
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
+      <main className="hero-ambient flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-md space-y-6">
-          <div className="text-center space-y-2">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-accent shadow-sm">
-              <Desk size={24} weight="regular" aria-hidden="true" />
-            </div>
+          <div className="text-center space-y-2.5">
+            <BrandMark size="lg" className="mx-auto" />
             <h1 className="font-display text-2xl font-bold tracking-tight">
               تسجيل حساب عميل جديد
             </h1>

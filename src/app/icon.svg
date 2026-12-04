@@ -1,12 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="swms-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#1D4ED8" />
+    <linearGradient id="swms-obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272A" />
+      <stop offset="55%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#09090B" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#swms-bg)" />
-  <g transform="translate(12 12) scale(0.15625)" fill="#FFFFFF">
-    <path d="M244,60H12a12,12,0,0,0,0,24h4V192a12,12,0,0,0,24,0V156H216v36a12,12,0,0,0,24,0V84h4a12,12,0,0,0,0-24ZM40,84h76v48H40Zm176,48H140V84h76ZM100,108a12,12,0,0,1-12,12H68a12,12,0,0,1,0-24H88A12,12,0,0,1,100,108Zm56,0a12,12,0,0,1,12-12h20a12,12,0,0,1,0,24H168A12,12,0,0,1,156,108Z" />
-  </g>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#swms-obsidian)" />
+  <rect
+    x="3.5"
+    y="3.5"
+    width="57"
+    height="57"
+    rx="14.5"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity="0.18"
+    stroke-width="1.25"
+  />
+  <!-- Top-left QR finder square -->
+  <rect
+    x="14.5"
+    y="14.5"
+    width="15"
+    height="15"
+    rx="3.5"
+    fill="none"
+    stroke="#FAFAFA"
+    stroke-width="3.2"
+  />
+  <rect x="19.6" y="19.6" width="4.8" height="4.8" rx="1.2" fill="#FAFAFA" />
+  <!-- Top-right luminous amber-gold active beacon -->
+  <rect x="34.5" y="14.5" width="15" height="15" rx="4" fill="#F59E0B" />
+  <rect x="39.6" y="19.6" width="4.8" height="4.8" rx="1.2" fill="#09090B" />
+  <!-- Bottom architectural workspace desk -->
+  <rect x="14.5" y="35.5" width="35" height="4.2" rx="2.1" fill="#FAFAFA" />
+  <rect x="18" y="39" width="4" height="10.5" rx="2" fill="#FAFAFA" />
+  <rect x="42" y="39" width="4" height="10.5" rx="2" fill="#FAFAFA" />
+  <rect x="27.2" y="43" width="9.6" height="3.4" rx="1.7" fill="#FAFAFA" fill-opacity="0.45" />
 </svg>

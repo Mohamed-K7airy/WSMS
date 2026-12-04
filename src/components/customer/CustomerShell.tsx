@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Desk,
   House,
   Coffee,
   ClipboardText,
@@ -14,6 +13,7 @@ import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
 import { useCartStore } from "@/store/cart.store";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -54,13 +54,8 @@ export function CustomerShell({
       <header className="sticky top-0 z-40 border-b border-border glass-surface">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link href="/portal" className="flex items-center gap-2.5 shrink-0">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
-                <Desk size={20} weight="regular" aria-hidden="true" />
-              </span>
-              <span className="font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
-                مساحة العمل
-              </span>
+            <Link href="/portal" className="shrink-0">
+              <BrandLogo title="مساحة العمل" mobileTitle="مساحة العمل" />
             </Link>
 
             <nav aria-label="التنقل في بوابة العميل" className="hidden md:flex items-center gap-1">

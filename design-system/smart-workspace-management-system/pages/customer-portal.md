@@ -22,11 +22,11 @@
 
 ### Typography Overrides
 
-- Use `Calistoga` sparingly for portal welcome / brand header; `Inter` for menu items, status messages, and buttons; `JetBrains Mono` (`tabular-nums`) for live ticking session timer (`HH:MM:SS`) and EGP prices.
+- Use `Alexandria` for portal headings, live ticking session timer (`HH:MM:SS` with `tabular-nums`), and EGP prices; use `Readex Pro` for menu items, status messages, and buttons.
 
 ### Color Overrides
 
-- Follow Master Light & Dark tokens. Highlight active session status card and primary Checkout / Place Order CTAs with high-contrast Primary (`#2563EB`) or Accent (`#C2410C` light / `#F97316` dark).
+- Follow Master Light & Dark tokens. Highlight active session status card and primary Checkout / Place Order CTAs with high-contrast Monochrome Obsidian Primary (`#18181B` light / `#FAFAFA` dark) or Refined Amber Gold Accent (`#B45309` light / `#F59E0B` dark).
 
 ### Component Overrides
 

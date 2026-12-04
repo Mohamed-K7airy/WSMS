@@ -25,6 +25,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { BrandMark } from "@/components/shared/BrandLogo";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 
 interface TableRecord {
@@ -68,7 +69,7 @@ export default function AdminTablesPage() {
       const dataUrl = await QRCode.toDataURL(scanUrl, {
         width: 280,
         margin: 2,
-        color: { dark: "#0F172A", light: "#FFFFFF" },
+        color: { dark: "#09090B", light: "#FFFFFF" },
       });
       setQrSvgDataUrl(dataUrl);
     } catch {
@@ -277,11 +278,14 @@ export default function AdminTablesPage() {
           </DialogHeader>
 
           {qrModalTable && (
-            <div className="printable-qr-area flex flex-col items-center gap-3 rounded-xl border border-border bg-white p-6 text-slate-900">
-              <p className="text-xs font-semibold text-slate-500">
-                نظام إدارة مساحة العمل الذكية
-              </p>
-              <p className="text-2xl font-bold">
+            <div className="printable-qr-area flex flex-col items-center gap-3 rounded-xl border border-border bg-white p-6 text-[#09090B]">
+              <div className="flex items-center gap-2">
+                <BrandMark size="sm" className="h-7 w-7" />
+                <p className="text-xs font-semibold text-[#52525B]">
+                  نظام إدارة مساحة العمل الذكية (SWMS)
+                </p>
+              </div>
+              <p className="font-display text-2xl font-bold text-[#09090B]">
                 طاولة رقم {qrModalTable.tableNumber}
               </p>
               {qrSvgDataUrl && (
@@ -291,13 +295,13 @@ export default function AdminTablesPage() {
                   alt={`رمز QR للطاولة رقم ${qrModalTable.tableNumber}`}
                   width={240}
                   height={240}
-                  className="rounded-lg border border-slate-200 p-2"
+                  className="rounded-lg border border-[#E4E4E7] p-2"
                 />
               )}
-              <p dir="ltr" className="font-mono text-sm font-semibold">
+              <p dir="ltr" className="font-mono text-sm font-semibold text-[#09090B]">
                 {qrModalTable.qrCode}
               </p>
-              <p className="text-xs text-slate-500 text-center">
+              <p className="text-xs text-[#52525B] text-center">
                 امسح الرمز لبدء جلستك وتصفح القائمة وطلب المشروبات.
               </p>
             </div>
