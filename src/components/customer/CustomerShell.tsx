@@ -52,8 +52,8 @@ export function CustomerShell({
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border glass-surface">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex items-center gap-4 sm:gap-6 min-w-0">
             <Link href="/portal" className="shrink-0">
               <BrandLogo title="مساحة العمل" mobileTitle="مساحة العمل" />
             </Link>
@@ -93,7 +93,7 @@ export function CustomerShell({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <span className="hidden sm:inline-block text-sm font-medium text-muted-foreground">
               {userName}
             </span>

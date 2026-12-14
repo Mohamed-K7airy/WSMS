@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/auth";
 import { swmsEventBus, SwmsRealtimeEvent } from "@/lib/realtime";
 
@@ -7,7 +7,10 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const user = await getAuthUser();
   if (!user) {
-    return new Response("Unauthorized", { status: 401 });
+    return NextResponse.json(
+      { error: "يرجى تسجيل الدخول للمتابعة.", code: "UNAUTHORIZED" },
+      { status: 401 }
+    );
   }
 
   const encoder = new TextEncoder();

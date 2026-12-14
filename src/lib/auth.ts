@@ -89,7 +89,7 @@ export async function getAuthUser(): Promise<AuthTokenPayload | null> {
 export async function requireAuth(): Promise<AuthTokenPayload> {
   const user = await getAuthUser();
   if (!user) {
-    throw new UnauthorizedError("Please log in to continue.");
+    throw new UnauthorizedError("يرجى تسجيل الدخول للمتابعة.");
   }
   return user;
 }
@@ -97,7 +97,7 @@ export async function requireAuth(): Promise<AuthTokenPayload> {
 export async function requireAdmin(): Promise<AuthTokenPayload> {
   const user = await requireAuth();
   if (user.role !== "ADMIN") {
-    throw new ForbiddenError("Admin access is required for this operation.");
+    throw new ForbiddenError("صلاحية مسؤول مساحة العمل (الأدمن) مطلوبة لتنفيذ هذا الإجراء.");
   }
   return user;
 }
@@ -105,7 +105,7 @@ export async function requireAdmin(): Promise<AuthTokenPayload> {
 export async function requireCustomer(): Promise<AuthTokenPayload> {
   const user = await requireAuth();
   if (user.role !== "CUSTOMER") {
-    throw new ForbiddenError("Customer access is required for this operation.");
+    throw new ForbiddenError("صلاحية حساب العميل مطلوبة لتنفيذ هذا الإجراء.");
   }
   return user;
 }

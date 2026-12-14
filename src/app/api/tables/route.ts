@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, requireAuth } from "@/lib/auth";
-import { handleApiError } from "@/lib/errors";
+import { handleApiError, parseJsonBody } from "@/lib/errors";
 import { createTableSchema } from "@/lib/validators";
 import { createTable, listTablesWithStatus } from "@/services/table.service";
 
@@ -17,7 +17,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     await requireAdmin();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = createTableSchema.parse(body);
     const table = await createTable(parsed);
     return NextResponse.json({ table }, { status: 201 });

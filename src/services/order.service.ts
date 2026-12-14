@@ -26,6 +26,18 @@ import {
 import { emitSwmsEvent } from "@/lib/realtime";
 import { generateFinalBillForSession } from "./billing.service";
 
+const ORDER_STATUS_AR: Record<string, string> = {
+  PENDING: "قيد الانتظار",
+  PREPARING: "جاري التحضير",
+  READY: "جاهز للتسليم",
+  DELIVERED: "تم التسليم",
+  CANCELLED: "ملغي",
+};
+
+function formatOrderStatusAr(status: string): string {
+  return ORDER_STATUS_AR[status] ?? status;
+}
+
 export async function listProducts(onlyAvailable = false) {
   const rows = onlyAvailable
     ? await db
@@ -57,7 +69,7 @@ export async function createProduct(input: {
     .values({
       name: input.name.trim(),
       description: input.description?.trim() ?? "",
-      category: input.category?.trim() || "Beverages",
+      category: input.category?.trim() || "مشروبات ساخنة",
       price: input.price.toFixed(2),
       image: input.image?.trim() || null,
       availability: input.availability ?? true,
@@ -91,7 +103,7 @@ export async function updateProduct(
     .limit(1);
 
   if (!existing) {
-    throw new NotFoundError("Product not found.");
+    throw new NotFoundError("المنتج غير موجود.");
   }
 
   const [updated] = await db
@@ -132,7 +144,7 @@ export async function deleteProduct(productId: number) {
     .limit(1);
 
   if (!existing) {
-    throw new NotFoundError("Product not found.");
+    throw new NotFoundError("المنتج غير موجود.");
   }
 
   const [used] = await db
@@ -152,7 +164,7 @@ export async function deleteProduct(productId: number) {
       deleted: false,
       disabled: true,
       message:
-        "Product has historical orders so it was marked Unavailable instead of deleted.",
+        "هذا المنتج مرتبط بطلبات سابقة، لذا تم تعطيل توفره بدلا من حذفه حفاظا على السجل.",
       product: { ...disabled, price: toNumeric(disabled.price) },
     };
   }
@@ -183,7 +195,7 @@ export async function placeOrder(
 
   if (!activeSession) {
     throw new ConflictError(
-      "You must have an Active workspace session before placing an order (BR-10)."
+      "يجب أن يكون لديك جلسة نشطة في مساحة العمل قبل إرسال أي طلب (BR-10)."
     );
   }
 
@@ -196,7 +208,7 @@ export async function placeOrder(
 
   if (existingBill) {
     throw new ConflictError(
-      "Your final bill has already been generated for checkout. No additional orders can be placed."
+      "تم إصدار الفاتورة النهائية للجلسة بالفعل ولا يمكن إضافة طلبات جديدة."
     );
   }
 
@@ -218,10 +230,10 @@ export async function placeOrder(
   for (const reqItem of items) {
     const product = productMap.get(reqItem.productId);
     if (!product) {
-      throw new NotFoundError(`Product #${reqItem.productId} does not exist.`);
+      throw new NotFoundError(`المنتج رقم #${reqItem.productId} غير موجود.`);
     }
     if (!product.availability) {
-      throw new ConflictError(`"${product.name}" is currently unavailable.`);
+      throw new ConflictError(`الصنف «${product.name}» غير متاح حاليا.`);
     }
     const unitPrice = toNumeric(product.price);
     const subtotal = roundMoney(unitPrice * reqItem.quantity);
@@ -292,12 +304,12 @@ export async function updateOrderStatus(
     .limit(1);
 
   if (!order) {
-    throw new NotFoundError("Order not found.");
+    throw new NotFoundError("الطلب غير موجود.");
   }
 
   if (!isValidOrderStatusTransition(order.status as OrderStatus, nextStatus)) {
     throw new AppError(
-      `Invalid order transition from ${order.status} to ${nextStatus}.`,
+      `انتقال غير صالح لحالة الطلب من «${formatOrderStatusAr(order.status)}» إلى «${formatOrderStatusAr(nextStatus)}».`,
       400,
       "INVALID_STATUS_TRANSITION"
     );
@@ -369,16 +381,16 @@ export async function cancelCustomerOrder(orderId: number, customerId: number) {
     .limit(1);
 
   if (!row) {
-    throw new NotFoundError("Order not found.");
+    throw new NotFoundError("الطلب غير موجود.");
   }
 
   if (row.session.customerId !== customerId) {
-    throw new ForbiddenError("You can only cancel your own orders.");
+    throw new ForbiddenError("يمكنك إلغاء طلباتك الخاصة فقط.");
   }
 
   if (!canCustomerCancelOrder(row.order.status as OrderStatus)) {
     throw new ConflictError(
-      `Order #${orderId} cannot be cancelled because it is already ${row.order.status}. Orders can only be cancelled while Pending (BR-08).`
+      `لا يمكن إلغاء الطلب #${orderId} لأن حالته الحالية «${formatOrderStatusAr(row.order.status)}». يمكن إلغاء الطلب فقط وهو «قيد الانتظار» (BR-08).`
     );
   }
 

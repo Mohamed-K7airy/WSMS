@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, requireCustomer } from "@/lib/auth";
-import { handleApiError } from "@/lib/errors";
+import { handleApiError, parseJsonBody } from "@/lib/errors";
 import { placeOrderSchema } from "@/lib/validators";
 import { listOrdersForAdmin, placeOrder } from "@/services/order.service";
 
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: Request) {
   try {
     const customer = await requireCustomer();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = placeOrderSchema.parse(body);
     const order = await placeOrder(customer.userId, parsed.items);
     return NextResponse.json({ order }, { status: 201 });

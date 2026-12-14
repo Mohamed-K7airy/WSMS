@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, requireAuth } from "@/lib/auth";
-import { handleApiError } from "@/lib/errors";
+import { handleApiError, parseJsonBody } from "@/lib/errors";
 import { createProductSchema } from "@/lib/validators";
 import { createProduct, listProducts } from "@/services/order.service";
 
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: Request) {
   try {
     await requireAdmin();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = createProductSchema.parse(body);
     const product = await createProduct(parsed);
     return NextResponse.json({ product }, { status: 201 });

@@ -179,6 +179,15 @@ export default function AdminProductsPage() {
   }
 
   const products = productsRes?.products ?? [];
+  const categorySuggestions = Array.from(
+    new Set([
+      "مشروبات ساخنة",
+      "مشروبات باردة",
+      "مأكولات",
+      "سناكس وحلويات",
+      ...products.map((p) => p.category.trim()).filter(Boolean),
+    ])
+  );
 
   return (
     <div className="space-y-6">
@@ -335,11 +344,17 @@ export default function AdminProductsPage() {
                 <Label htmlFor="prod-cat">القسم</Label>
                 <Input
                   id="prod-cat"
+                  list="product-categories-list"
                   required
-                  placeholder="مشروبات ساخنة، باردة، مأكولات"
+                  placeholder="مشروبات ساخنة، مشروبات باردة، مأكولات"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 />
+                <datalist id="product-categories-list">
+                  {categorySuggestions.map((cat) => (
+                    <option key={cat} value={cat} />
+                  ))}
+                </datalist>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="prod-price">السعر (ج.م)</Label>

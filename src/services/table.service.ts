@@ -43,7 +43,7 @@ export async function getTableByQrCode(rawQrCode: string) {
     .limit(1);
 
   if (!table) {
-    throw new NotFoundError(`No workspace table found for QR code "${code}".`);
+    throw new NotFoundError(`لا توجد طاولة مسجلة برمز QR «${code}».`);
   }
   return table;
 }
@@ -88,7 +88,7 @@ export async function updateTable(
     .limit(1);
 
   if (!existing) {
-    throw new NotFoundError("Table not found.");
+    throw new NotFoundError("الطاولة غير موجودة.");
   }
 
   // BR-25: Prevent marking a table AVAILABLE if an ACTIVE session still exists
@@ -103,7 +103,7 @@ export async function updateTable(
 
     if (active) {
       throw new ConflictError(
-        "Cannot set table to Available while an active session is still open (BR-25)."
+        "لا يمكن تحويل الطاولة إلى متاحة أثناء وجود جلسة نشطة عليها (BR-25)."
       );
     }
   }
@@ -139,7 +139,7 @@ export async function deleteTable(tableId: number) {
     .limit(1);
 
   if (!existing) {
-    throw new NotFoundError("Table not found.");
+    throw new NotFoundError("الطاولة غير موجودة.");
   }
 
   const [linkedSession] = await db
@@ -150,7 +150,7 @@ export async function deleteTable(tableId: number) {
 
   if (linkedSession) {
     throw new ConflictError(
-      "Cannot delete a table that has recorded sessions. Keep it for audit history."
+      "لا يمكن حذف طاولة مرتبطة بسجل جلسات سابقة؛ يتم الاحتفاظ بها لأغراض المراجعة."
     );
   }
 

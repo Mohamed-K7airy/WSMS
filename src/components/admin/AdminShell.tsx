@@ -184,22 +184,22 @@ export function AdminShell({
 
       {/* العمود الرئيسي */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border glass-surface px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border glass-surface px-3 sm:px-6">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               aria-label="فتح قائمة التنقل"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-border p-2 hover:bg-muted lg:hidden cursor-pointer"
+              className="rounded-lg border border-border p-2 hover:bg-muted lg:hidden shrink-0 cursor-pointer"
             >
               <List size={20} weight="regular" aria-hidden="true" />
             </button>
-            <p className="text-sm font-bold text-foreground">
+            <p className="text-sm font-bold text-foreground truncate">
               عمليات مساحة العمل الذكية
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <AdminNotificationsMenu />
             <ThemeToggle />
           </div>

@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string } = {}) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -22,7 +23,7 @@ export function ThemeToggle() {
       size="icon"
       aria-label={isDark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="h-10 w-10 rounded-lg"
+      className={cn("h-9 w-9 sm:h-10 sm:w-10 rounded-lg shrink-0", className)}
     >
       {isDark ? (
         <Sun size={18} weight="regular" aria-hidden="true" />

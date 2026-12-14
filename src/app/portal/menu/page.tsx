@@ -61,7 +61,10 @@ export default function CustomerMenuPage() {
   const session = portal?.currentSession;
   const canOrder = session?.status === "ACTIVE" && !session.bill;
 
-  const products = productsRes?.products ?? [];
+  const products = useMemo(
+    () => productsRes?.products ?? [],
+    [productsRes?.products]
+  );
 
   const categories = useMemo(() => {
     const set = new Set(products.map((p) => p.category));
@@ -145,7 +148,7 @@ export default function CustomerMenuPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-8 space-y-4">
+        <div className="min-w-0 lg:col-span-8 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <MagnifyingGlass
@@ -280,7 +283,7 @@ export default function CustomerMenuPage() {
           )}
         </div>
 
-        <div className="lg:col-span-4 lg:sticky lg:top-22">
+        <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-22">
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">

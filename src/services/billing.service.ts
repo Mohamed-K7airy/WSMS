@@ -31,10 +31,10 @@ export async function generateFinalBillForSession(sessionId: number) {
       .limit(1);
 
     if (!session) {
-      throw new NotFoundError("Session not found.");
+      throw new NotFoundError("الجلسة غير موجودة.");
     }
     if (!session.startTime) {
-      throw new ConflictError("Cannot generate a bill for a session that never started.");
+      throw new ConflictError("لا يمكن إصدار فاتورة لجلسة لم تبدأ بعد.");
     }
 
     // If bill already exists (1:1), return it along with latest payment
@@ -65,7 +65,7 @@ export async function generateFinalBillForSession(sessionId: number) {
     const eligibility = evaluateCheckoutEligibility(sessionOrders);
     if (!eligibility.canGenerateFinalBill) {
       throw new ConflictError(
-        "Final bill cannot be generated until all non-cancelled orders are Delivered (BR-19).",
+        "لا يمكن إصدار الفاتورة النهائية حتى يتم تسليم جميع الطلبات غير الملغاة (BR-19).",
         { eligibility }
       );
     }
@@ -152,7 +152,7 @@ export async function confirmCashPayment(input: {
       .limit(1);
 
     if (!bill) {
-      throw new NotFoundError("Bill not found.");
+      throw new NotFoundError("الفاتورة غير موجودة.");
     }
 
     const [session] = await tx
@@ -162,7 +162,7 @@ export async function confirmCashPayment(input: {
       .limit(1);
 
     if (!session) {
-      throw new NotFoundError("Associated session not found.");
+      throw new NotFoundError("الجلسة المرتبطة بالفاتورة غير موجودة.");
     }
 
     // BR-24 / Scenario 4: Prevent duplicate payment confirmation
@@ -179,7 +179,7 @@ export async function confirmCashPayment(input: {
 
     if (alreadyConfirmed) {
       throw new ConflictError(
-        "Payment for this bill has already been confirmed. Duplicate confirmation is not allowed (BR-24)."
+        "تم تأكيد الدفع لهذه الفاتورة مسبقا. لا يسمح بتكرار تأكيد الدفع (BR-24)."
       );
     }
 
@@ -188,7 +188,7 @@ export async function confirmCashPayment(input: {
     const received = roundMoney(input.receivedAmount);
     if (Math.abs(received - expectedTotal) > 0.009) {
       throw new AppError(
-        `Received cash amount (${received.toFixed(2)} EGP) does not match the final bill total (${expectedTotal.toFixed(2)} EGP). Please collect the exact amount or reject the payment attempt.`,
+        `المبلغ النقدي المستلم (${received.toFixed(2)} ج.م) لا يطابق إجمالي الفاتورة النهائية (${expectedTotal.toFixed(2)} ج.م). يرجى تحصيل المبلغ المطابق بالضبط أو رفض محاولة الدفع.`,
         400,
         "AMOUNT_MISMATCH"
       );
@@ -219,7 +219,7 @@ export async function confirmCashPayment(input: {
           paymentStatus: "CONFIRMED",
           confirmedByAdminId: input.adminId,
           paidAt: now,
-          notes: input.notes?.trim() || "Cash payment verified and confirmed.",
+          notes: input.notes?.trim() || "تم التحقق من الدفع النقدي وتأكيده.",
         })
         .where(eq(payments.paymentId, pendingPayment.paymentId))
         .returning();
@@ -233,7 +233,7 @@ export async function confirmCashPayment(input: {
           paymentMethod: "CASH",
           paymentStatus: "CONFIRMED",
           paidAt: now,
-          notes: input.notes?.trim() || "Cash payment verified and confirmed.",
+          notes: input.notes?.trim() || "تم التحقق من الدفع النقدي وتأكيده.",
         })
         .returning();
     }
@@ -275,7 +275,7 @@ export async function rejectCashPayment(input: {
       .limit(1);
 
     if (!bill) {
-      throw new NotFoundError("Bill not found.");
+      throw new NotFoundError("الفاتورة غير موجودة.");
     }
 
     const [alreadyConfirmed] = await tx
@@ -290,9 +290,7 @@ export async function rejectCashPayment(input: {
       .limit(1);
 
     if (alreadyConfirmed) {
-      throw new ConflictError(
-        "Cannot reject a payment that has already been confirmed."
-      );
+      throw new ConflictError("لا يمكن رفض دفعة تم تأكيدها مسبقا.");
     }
 
     const [session] = await tx

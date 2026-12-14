@@ -8,6 +8,14 @@ import { apiFetch, ApiClientError } from "@/lib/api-client";
 import { useCustomerPortal, PortalOrder } from "@/hooks/useCustomerPortal";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { formatCurrency, formatDateTime } from "@/lib/utils";
 
@@ -21,11 +29,14 @@ const STEPS = [
 export default function CustomerOrdersPage() {
   const { data, isLoading, refetch } = useCustomerPortal();
   const [cancellingId, setCancellingId] = useState<number | null>(null);
+  const [cancelTarget, setCancelTarget] = useState<PortalOrder | null>(null);
 
   const session = data?.currentSession;
   const orders = session?.orders ?? [];
 
-  async function handleCancelOrder(order: PortalOrder) {
+  async function handleConfirmCancelOrder() {
+    if (!cancelTarget) return;
+    const order = cancelTarget;
     setCancellingId(order.orderId);
     try {
       await apiFetch(`/api/orders/${order.orderId}/cancel`, {
@@ -34,6 +45,7 @@ export default function CustomerOrdersPage() {
       toast.success(
         `تم إلغاء الطلب رقم #${order.orderId} واستبعاده من الفاتورة النهائية.`
       );
+      setCancelTarget(null);
       refetch();
     } catch (err) {
       toast.error(
@@ -192,7 +204,7 @@ export default function CustomerOrdersPage() {
                           variant="destructive"
                           size="sm"
                           disabled={cancellingId === order.orderId}
-                          onClick={() => handleCancelOrder(order)}
+                          onClick={() => setCancelTarget(order)}
                         >
                           <Prohibit size={15} weight="regular" aria-hidden="true" />
                           <span>
@@ -221,6 +233,77 @@ export default function CustomerOrdersPage() {
           })}
         </div>
       )}
+
+      <Dialog
+        open={Boolean(cancelTarget)}
+        onOpenChange={(open) => {
+          if (!open && cancellingId === null) {
+            setCancelTarget(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              تأكيد إلغاء الطلب #{cancelTarget?.orderId}
+            </DialogTitle>
+            <DialogDescription>
+              هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟ هذا الإجراء نهائي ولا يمكن التراجع عنه، وسيتم استبعاد قيمة الطلب من الفاتورة النهائية.
+            </DialogDescription>
+          </DialogHeader>
+
+          {cancelTarget && (
+            <div className="rounded-lg border border-border bg-muted/40 p-3 space-y-2 text-sm">
+              <div className="space-y-1">
+                {cancelTarget.items.map((item) => (
+                  <div
+                    key={item.orderItemId}
+                    className="flex items-center justify-between text-xs"
+                  >
+                    <span>
+                      <span className="font-mono font-semibold me-1.5">
+                        {item.quantity}×
+                      </span>
+                      {item.productName}
+                    </span>
+                    <span className="font-mono text-muted-foreground tabular-nums">
+                      {formatCurrency(item.subtotal)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between border-t border-border pt-2 font-semibold">
+                <span>إجمالي الطلب</span>
+                <span className="font-mono tabular-nums">
+                  {formatCurrency(cancelTarget.totalAmount)}
+                </span>
+              </div>
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={cancellingId !== null}
+              onClick={() => setCancelTarget(null)}
+            >
+              تراجع
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={cancellingId !== null}
+              onClick={handleConfirmCancelOrder}
+            >
+              <Prohibit size={15} weight="regular" aria-hidden="true" />
+              <span>
+                {cancellingId !== null ? "جاري الإلغاء..." : "تأكيد إلغاء الطلب"}
+              </span>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

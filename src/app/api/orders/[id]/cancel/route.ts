@@ -12,7 +12,7 @@ export async function POST(
     const { id } = await context.params;
     const orderId = Number.parseInt(id, 10);
     if (!Number.isFinite(orderId)) {
-      throw new AppError("Invalid order ID.", 400);
+      throw new AppError("رقم الطلب غير صالح.", 400);
     }
     const order = await cancelCustomerOrder(orderId, customer.userId);
     return NextResponse.json({ order }, { status: 200 });

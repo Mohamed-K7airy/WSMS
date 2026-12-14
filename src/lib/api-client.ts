@@ -37,7 +37,7 @@ export async function apiFetch<T>(
 
   if (!res.ok) {
     throw new ApiClientError(
-      data?.error || `Request failed with status ${res.status}.`,
+      data?.error || `فشل الطلب برمز الحالة ${res.status}.`,
       res.status,
       data?.code,
       data?.fieldErrors,

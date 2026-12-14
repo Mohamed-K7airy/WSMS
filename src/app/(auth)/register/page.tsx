@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { UserPlus, ArrowRight } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
+import { sanitizeNextPath } from "@/lib/origin";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -66,8 +67,9 @@ function RegisterFormContent() {
       });
 
       toast.success("تم إنشاء حسابك بنجاح. مرحبا بك.");
-      if (nextPath && nextPath.startsWith("/")) {
-        router.push(nextPath);
+      const safeNext = sanitizeNextPath(nextPath);
+      if (safeNext) {
+        router.push(safeNext);
       } else {
         router.push("/portal");
       }

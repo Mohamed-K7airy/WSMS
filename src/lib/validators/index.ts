@@ -46,9 +46,23 @@ export const createTableSchema = z.object({
 });
 
 export const updateTableSchema = z.object({
-  tableNumber: z.coerce.number().int().min(1).max(999).optional(),
-  qrCode: z.string().trim().min(3).max(120).optional(),
-  status: z.enum(["AVAILABLE", "OCCUPIED"]).optional(),
+  tableNumber: z.coerce
+    .number()
+    .int("رقم الطاولة يجب أن يكون عددا صحيحا.")
+    .min(1, "رقم الطاولة يجب أن يكون 1 على الأقل.")
+    .max(999, "رقم الطاولة لا يتجاوز 999.")
+    .optional(),
+  qrCode: z
+    .string()
+    .trim()
+    .min(3, "رمز QR يجب أن يتكون من 3 أحرف على الأقل.")
+    .max(120, "رمز QR طويل جدا.")
+    .optional(),
+  status: z
+    .enum(["AVAILABLE", "OCCUPIED"], {
+      message: "حالة الطاولة يجب أن تكون متاحة أو مشغولة.",
+    })
+    .optional(),
 });
 
 export const requestSessionSchema = z.object({
@@ -60,22 +74,34 @@ export const rejectSessionSchema = z.object({
 });
 
 export const createProductSchema = z.object({
-  name: z.string().trim().min(2, "اسم المنتج يجب أن يكون حرفين على الأقل.").max(160),
-  description: z.string().trim().max(500).default(""),
-  category: z.string().trim().min(2).max(80).default("مشروبات ساخنة"),
-  price: z.coerce.number().positive("السعر يجب أن يكون أكبر من 0 ج.م.").max(100000),
-  image: z.string().trim().max(1000).optional().nullable(),
+  name: z
+    .string()
+    .trim()
+    .min(2, "اسم المنتج يجب أن يكون حرفين على الأقل.")
+    .max(160, "اسم المنتج طويل جدا."),
+  description: z.string().trim().max(500, "وصف المنتج لا يتجاوز 500 حرف.").default(""),
+  category: z
+    .string()
+    .trim()
+    .min(2, "اسم القسم يجب أن يكون حرفين على الأقل.")
+    .max(80, "اسم القسم طويل جدا.")
+    .default("مشروبات ساخنة"),
+  price: z.coerce
+    .number()
+    .positive("السعر يجب أن يكون أكبر من 0 ج.م.")
+    .max(100000, "السعر يتجاوز الحد المسموح به."),
+  image: z.string().trim().max(1000, "رابط الصورة طويل جدا.").optional().nullable(),
   availability: z.boolean().default(true),
 });
 
 export const updateProductSchema = createProductSchema.partial();
 
 export const placeOrderSchema = z.object({
-  sessionId: z.coerce.number().int().positive().optional(),
+  sessionId: z.coerce.number().int("رقم الجلسة غير صالح.").positive("رقم الجلسة غير صالح.").optional(),
   items: z
     .array(
       z.object({
-        productId: z.coerce.number().int().positive(),
+        productId: z.coerce.number().int("رقم المنتج غير صالح.").positive("رقم المنتج غير صالح."),
         quantity: z.coerce
           .number()
           .int("الكمية يجب أن تكون عددا صحيحا.")
@@ -87,31 +113,38 @@ export const placeOrderSchema = z.object({
 });
 
 export const updateOrderStatusSchema = z.object({
-  status: z.enum(["PREPARING", "READY", "DELIVERED"]),
+  status: z.enum(["PREPARING", "READY", "DELIVERED"], {
+    message: "حالة الطلب المرسلة غير صالحة.",
+  }),
 });
 
 export const confirmPaymentSchema = z.object({
-  billId: z.coerce.number().int().positive(),
+  billId: z.coerce.number().int("رقم الفاتورة غير صالح.").positive("رقم الفاتورة غير صالح."),
   receivedAmount: z.coerce
     .number()
     .positive("المبلغ النقدي المستلم يجب أن يكون أكبر من 0."),
-  notes: z.string().trim().max(300).optional(),
+  notes: z.string().trim().max(300, "الملاحظات لا تتجاوز 300 حرف.").optional(),
 });
 
 export const rejectPaymentSchema = z.object({
-  billId: z.coerce.number().int().positive(),
+  billId: z.coerce.number().int("رقم الفاتورة غير صالح.").positive("رقم الفاتورة غير صالح."),
   reason: z
     .string()
     .trim()
     .min(2, "يرجى كتابة سبب رفض الدفع.")
-    .max(300),
+    .max(300, "سبب الرفض لا يتجاوز 300 حرف."),
 });
 
 export const updateSettingsSchema = z.object({
-  workspaceName: z.string().trim().min(2).max(160).optional(),
+  workspaceName: z
+    .string()
+    .trim()
+    .min(2, "اسم مساحة العمل يجب أن يكون حرفين على الأقل.")
+    .max(160, "اسم مساحة العمل طويل جدا.")
+    .optional(),
   defaultHourlyRate: z.coerce
     .number()
     .positive("سعر الساعة يجب أن يكون أكبر من 0 ج.م.")
-    .max(10000)
+    .max(10000, "سعر الساعة يتجاوز الحد المسموح به.")
     .optional(),
 });

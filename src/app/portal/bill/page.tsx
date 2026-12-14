@@ -207,7 +207,7 @@ export default function CustomerBillPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-7 space-y-4">
+        <div className="min-w-0 lg:col-span-7 space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -219,10 +219,10 @@ export default function CustomerBillPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted/50 p-4">
-                <div>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 rounded-xl bg-muted/50 p-3 sm:p-4">
+                <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">الوقت المنقضي</p>
-                  <div className="mt-1 text-lg font-bold">
+                  <div className="mt-1 text-base sm:text-lg font-bold">
                     <LiveTimer
                       startTime={session.startTime}
                       frozenMinutes={
@@ -231,29 +231,29 @@ export default function CustomerBillPage() {
                     />
                   </div>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">سعر الساعة</p>
-                  <p className="mt-1 font-mono text-lg font-bold tabular-nums">
+                  <p className="mt-1 font-mono text-base sm:text-lg font-bold tabular-nums whitespace-nowrap">
                     {formatCurrency(session.hourlyRate)} / س
                   </p>
                 </div>
               </div>
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span className="font-mono tabular-nums">
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span dir="ltr" className="font-mono tabular-nums truncate">
                   {session.hourlyRate.toFixed(2)} × (
                   {session.bill
                     ? session.durationMinutes
                     : session.liveBill.durationMinutes}{" "}
                   / 60)
                 </span>
-                <span className="font-mono text-sm font-bold text-foreground tabular-nums">
+                <span className="font-mono text-sm font-bold text-foreground tabular-nums shrink-0 whitespace-nowrap">
                   {formatCurrency(displaySessionCost)}
                 </span>
               </div>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>تفاصيل الطلبات</CardTitle>
               <CardDescription>
@@ -266,51 +266,89 @@ export default function CustomerBillPage() {
                   لا توجد طلبات مأكولات أو مشروبات في هذه الجلسة.
                 </p>
               ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>رقم الطلب</TableHead>
-                      <TableHead>الأصناف</TableHead>
-                      <TableHead>الحالة</TableHead>
-                      <TableHead className="text-left">القيمة</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
+                <>
+                  {/* عرض مريح للموبايل بدون قص أو تمرير أفقي */}
+                  <div className="divide-y divide-border sm:hidden">
                     {session.orders.map((order) => {
                       const excluded = order.status === "CANCELLED";
                       return (
-                        <TableRow key={order.orderId}>
-                          <TableCell className="font-mono font-semibold">
-                            #{order.orderId}
-                          </TableCell>
-                          <TableCell className="text-xs">
+                        <div key={order.orderId} className="px-4 py-3.5 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-mono text-sm font-bold shrink-0">
+                                #{order.orderId}
+                              </span>
+                              <StatusBadge status={order.status} />
+                            </div>
+                            <span className="font-mono text-sm font-bold tabular-nums shrink-0 whitespace-nowrap">
+                              {excluded ? (
+                                <span className="text-muted-foreground line-through">
+                                  0.00 ج.م
+                                </span>
+                              ) : (
+                                formatCurrency(order.totalAmount)
+                              )}
+                            </span>
+                          </div>
+                          <p className="text-xs leading-relaxed text-muted-foreground">
                             {order.items
                               .map((it) => `${it.quantity}× ${it.productName}`)
                               .join("، ")}
-                          </TableCell>
-                          <TableCell>
-                            <StatusBadge status={order.status} />
-                          </TableCell>
-                          <TableCell className="text-left font-mono tabular-nums">
-                            {excluded ? (
-                              <span className="text-muted-foreground line-through">
-                                0.00 ج.م
-                              </span>
-                            ) : (
-                              formatCurrency(order.totalAmount)
-                            )}
-                          </TableCell>
-                        </TableRow>
+                          </p>
+                        </div>
                       );
                     })}
-                  </TableBody>
-                </Table>
+                  </div>
+
+                  {/* عرض جدولي كامل للشاشات المتوسطة والكبيرة */}
+                  <div className="hidden sm:block">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="whitespace-nowrap">رقم الطلب</TableHead>
+                          <TableHead>الأصناف</TableHead>
+                          <TableHead className="whitespace-nowrap">الحالة</TableHead>
+                          <TableHead className="text-left whitespace-nowrap">القيمة</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {session.orders.map((order) => {
+                          const excluded = order.status === "CANCELLED";
+                          return (
+                            <TableRow key={order.orderId}>
+                              <TableCell className="font-mono font-semibold whitespace-nowrap">
+                                #{order.orderId}
+                              </TableCell>
+                              <TableCell className="text-xs leading-relaxed">
+                                {order.items
+                                  .map((it) => `${it.quantity}× ${it.productName}`)
+                                  .join("، ")}
+                              </TableCell>
+                              <TableCell className="whitespace-nowrap">
+                                <StatusBadge status={order.status} />
+                              </TableCell>
+                              <TableCell className="text-left font-mono tabular-nums whitespace-nowrap">
+                                {excluded ? (
+                                  <span className="text-muted-foreground line-through">
+                                    0.00 ج.م
+                                  </span>
+                                ) : (
+                                  formatCurrency(order.totalAmount)
+                                )}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </>
               )}
             </CardContent>
           </Card>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <Card className="border-primary/30 shadow-md">
             <CardHeader>
               <CardTitle>
@@ -324,8 +362,8 @@ export default function CustomerBillPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2.5 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-muted-foreground min-w-0">
                     تكلفة الوقت (
                     {formatDurationMinutes(
                       session.bill
@@ -334,21 +372,21 @@ export default function CustomerBillPage() {
                     )}
                     )
                   </span>
-                  <span className="font-mono font-medium tabular-nums">
+                  <span className="font-mono font-medium tabular-nums shrink-0 whitespace-nowrap">
                     {formatCurrency(displaySessionCost)}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-muted-foreground min-w-0">
                     تكلفة الطلبات (غير الملغاة)
                   </span>
-                  <span className="font-mono font-medium tabular-nums">
+                  <span className="font-mono font-medium tabular-nums shrink-0 whitespace-nowrap">
                     {formatCurrency(displayOrdersCost)}
                   </span>
                 </div>
-                <div className="border-t border-border pt-3 flex items-baseline justify-between">
+                <div className="border-t border-border pt-3 flex items-baseline justify-between gap-3">
                   <span className="text-base font-bold">إجمالي الفاتورة</span>
-                  <span className="font-mono text-2xl font-bold tabular-nums text-primary">
+                  <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-primary shrink-0 whitespace-nowrap">
                     {formatCurrency(displayTotal)}
                   </span>
                 </div>

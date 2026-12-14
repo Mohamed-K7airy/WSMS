@@ -256,7 +256,7 @@ export default function AdminBillingPage() {
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-4 rounded-xl border border-border bg-muted/40 px-4 py-3 text-right font-mono tabular-nums">
+                    <div className="w-full sm:w-auto grid grid-cols-3 gap-2 sm:gap-4 rounded-xl border border-border bg-muted/40 px-3 sm:px-4 py-2.5 sm:py-3 text-right font-mono tabular-nums">
                       <div>
                         <p className="font-sans text-[11px] text-muted-foreground">
                           الوقت ({formatDurationMinutes(item.liveBill.durationMinutes)})

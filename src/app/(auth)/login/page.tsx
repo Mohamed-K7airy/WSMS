@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { SignIn, ArrowRight } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
+import { sanitizeNextPath } from "@/lib/origin";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -59,8 +60,9 @@ function LoginFormContent() {
 
       toast.success(`مرحبا بعودتك، ${data.user.name}.`);
 
-      if (nextPath && nextPath.startsWith("/")) {
-        router.push(nextPath);
+      const safeNext = sanitizeNextPath(nextPath);
+      if (safeNext) {
+        router.push(safeNext);
       } else {
         router.push(data.user.role === "ADMIN" ? "/admin" : "/portal");
       }

@@ -108,7 +108,7 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   scrollbar-color: var(--color-border) transparent;
   scrollbar-width: thin;
 }

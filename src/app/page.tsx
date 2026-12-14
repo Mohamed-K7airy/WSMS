@@ -38,35 +38,38 @@ export default async function HomePage() {
       icon: Receipt,
       title: "فاتورة شفافة ودفع نقدي موثق",
       description:
-        "راقب فاتورتك الجارية في أي لحظة. تجمع الفاتورة النهائية تكلفة الجلسة والطلبات المسلمة بتأكيد كاش من الأدمن.",
+        "راقب فاتورتك الجارية في أي لحظة. تجمع الفاتورة النهائية تكلفة الجلسة والطلبات غير الملغاة بتأكيد كاش من الأدمن.",
     },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border glass-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <Link href="/" className="min-w-0">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+          <Link href="/" className="shrink-0">
             <BrandLogo title="نظام إدارة مساحة العمل" mobileTitle="SWMS" />
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <ThemeToggle />
             {user ? (
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="px-2.5 sm:px-3">
                 <Link href={user.role === "ADMIN" ? "/admin" : "/portal"}>
                   <span>
-                    {user.role === "ADMIN" ? "لوحة تحكم الأدمن" : "بوابة العميل"}
+                    {user.role === "ADMIN" ? "لوحة التحكم" : "بوابة العميل"}
                   </span>
                   <ArrowLeft size={16} weight="regular" aria-hidden="true" />
                 </Link>
               </Button>
             ) : (
               <>
-                <Button asChild variant="outline" size="sm">
-                  <Link href="/login">تسجيل الدخول</Link>
+                <Button asChild variant="outline" size="sm" className="px-2.5 sm:px-3">
+                  <Link href="/login">
+                    <span className="min-[420px]:hidden">دخول</span>
+                    <span className="hidden min-[420px]:inline">تسجيل الدخول</span>
+                  </Link>
                 </Button>
-                <Button asChild variant="accent" size="sm">
+                <Button asChild variant="accent" size="sm" className="px-2.5 sm:px-3">
                   <Link href="/register">إنشاء حساب</Link>
                 </Button>
               </>
@@ -79,7 +82,7 @@ export default async function HomePage() {
         <section className="hero-ambient">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7 space-y-6">
+              <div className="min-w-0 lg:col-span-7 space-y-6">
                 <h1 className="font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl text-foreground">
                   إدارة احترافية لجلسات العمل والطلبات والفوترة في منصة واحدة.
                 </h1>
@@ -115,7 +118,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <Card className="border-border bg-card shadow-lg">
                 <CardContent className="p-6 space-y-5">
                   <div className="flex items-center justify-between border-b border-border pb-4">
@@ -139,7 +142,7 @@ export default async function HomePage() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">تكلفة الطلبات</span>
-                      <span className="font-semibold">الطلبات المسلمة فقط</span>
+                      <span className="font-semibold">الطلبات غير الملغاة فقط</span>
                     </div>
                     <div className="border-t border-border pt-2.5 flex items-center justify-between text-primary">
                       <span className="font-semibold">الفاتورة النهائية</span>

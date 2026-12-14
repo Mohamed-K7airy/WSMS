@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
-import { AppError, handleApiError } from "@/lib/errors";
+import { AppError, handleApiError, parseJsonBody } from "@/lib/errors";
 import { rejectSessionSchema } from "@/lib/validators";
 import { rejectSession } from "@/services/session.service";
 
@@ -13,9 +13,9 @@ export async function POST(
     const { id } = await context.params;
     const sessionId = Number.parseInt(id, 10);
     if (!Number.isFinite(sessionId)) {
-      throw new AppError("Invalid session ID.", 400);
+      throw new AppError("رقم الجلسة غير صالح.", 400);
     }
-    const body = await request.json().catch(() => ({}));
+    const body = await parseJsonBody(request, { allowEmpty: true });
     const parsed = rejectSessionSchema.parse(body);
     const session = await rejectSession(sessionId, admin.userId, parsed.reason);
     return NextResponse.json({ session }, { status: 200 });

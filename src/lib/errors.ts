@@ -44,6 +44,36 @@ export class ConflictError extends AppError {
   }
 }
 
+/**
+ * Safely parses a JSON request body and converts malformed payloads into HTTP 400 (D-03).
+ */
+export async function parseJsonBody(
+  request: Request,
+  options?: { allowEmpty?: boolean }
+): Promise<unknown> {
+  const raw = await request.text();
+  if (!raw.trim()) {
+    if (options?.allowEmpty) {
+      return {};
+    }
+    throw new AppError(
+      "بيانات الطلب بصيغة JSON مطلوبة.",
+      400,
+      "INVALID_JSON"
+    );
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new AppError(
+      "صيغة بيانات JSON المرسلة غير صالحة.",
+      400,
+      "INVALID_JSON"
+    );
+  }
+}
+
 export function handleApiError(error: unknown) {
   if (error instanceof AppError) {
     return NextResponse.json(
@@ -53,6 +83,16 @@ export function handleApiError(error: unknown) {
         details: error.details,
       },
       { status: error.statusCode }
+    );
+  }
+
+  if (error instanceof SyntaxError) {
+    return NextResponse.json(
+      {
+        error: "صيغة بيانات JSON المرسلة غير صالحة.",
+        code: "INVALID_JSON",
+      },
+      { status: 400 }
     );
   }
 

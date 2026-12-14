@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { requireAdmin, requireAuth } from "@/lib/auth";
-import { handleApiError } from "@/lib/errors";
+import { requireAdmin } from "@/lib/auth";
+import { handleApiError, parseJsonBody } from "@/lib/errors";
 import { updateSettingsSchema } from "@/lib/validators";
 import {
   getWorkspaceSettings,
@@ -9,7 +9,7 @@ import {
 
 export async function GET() {
   try {
-    await requireAuth();
+    await requireAdmin();
     const settings = await getWorkspaceSettings();
     return NextResponse.json({ settings }, { status: 200 });
   } catch (error) {
@@ -20,7 +20,7 @@ export async function GET() {
 export async function PATCH(request: Request) {
   try {
     await requireAdmin();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = updateSettingsSchema.parse(body);
     const settings = await updateWorkspaceSettings(parsed);
     return NextResponse.json({ settings }, { status: 200 });

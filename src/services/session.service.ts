@@ -22,6 +22,17 @@ import { emitSwmsEvent } from "@/lib/realtime";
 import { getTableByQrCode } from "./table.service";
 import { generateFinalBillForSession } from "./billing.service";
 
+const SESSION_STATUS_AR: Record<string, string> = {
+  PENDING: "قيد الانتظار",
+  ACTIVE: "نشطة",
+  COMPLETED: "مكتملة",
+  REJECTED: "مرفوضة",
+};
+
+function formatSessionStatusAr(status: string): string {
+  return SESSION_STATUS_AR[status] ?? status;
+}
+
 export async function getWorkspaceSettings() {
   const [settings] = await db.select().from(workspaceSettings).limit(1);
   if (settings) return settings;
@@ -67,7 +78,7 @@ export async function requestSession(customerId: number, rawQrCode: string) {
   // BR-02: An occupied table cannot start another session
   if (table.status === "OCCUPIED") {
     throw new ConflictError(
-      `Table #${table.tableNumber} is currently Occupied. Please choose an available table.`
+      `طاولة رقم ${table.tableNumber} مشغولة حاليا. يرجى اختيار طاولة متاحة.`
     );
   }
 
@@ -86,8 +97,8 @@ export async function requestSession(customerId: number, rawQrCode: string) {
   if (existingCustomerSession) {
     throw new ConflictError(
       existingCustomerSession.status === "ACTIVE"
-        ? "You already have an active workspace session."
-        : "You already have a pending session request awaiting Admin approval."
+        ? "لديك جلسة نشطة بالفعل في مساحة العمل."
+        : "لديك طلب جلسة قيد الانتظار بالفعل بانتظار موافقة الأدمن."
     );
   }
 
@@ -127,11 +138,11 @@ export async function approveSession(sessionId: number, adminId: number) {
       .limit(1);
 
     if (!session) {
-      throw new NotFoundError("Session request not found.");
+      throw new NotFoundError("طلب الجلسة غير موجود.");
     }
     if (session.status !== "PENDING") {
       throw new ConflictError(
-        `Cannot approve session because its current status is ${session.status}.`
+        `لا يمكن الموافقة على الجلسة لأن حالتها الحالية «${formatSessionStatusAr(session.status)}».`
       );
     }
 
@@ -142,11 +153,11 @@ export async function approveSession(sessionId: number, adminId: number) {
       .limit(1);
 
     if (!table) {
-      throw new NotFoundError("Associated table not found.");
+      throw new NotFoundError("الطاولة المرتبطة بالجلسة غير موجودة.");
     }
     if (table.status === "OCCUPIED") {
       throw new ConflictError(
-        `Table #${table.tableNumber} is already Occupied by another active session (BR-02).`
+        `طاولة رقم ${table.tableNumber} مشغولة بالفعل بجلسة نشطة أخرى (BR-02).`
       );
     }
 
@@ -198,16 +209,16 @@ export async function rejectSession(
     .limit(1);
 
   if (!session) {
-    throw new NotFoundError("Session request not found.");
+    throw new NotFoundError("طلب الجلسة غير موجود.");
   }
   if (session.status !== "PENDING") {
     throw new ConflictError(
-      `Only Pending session requests can be rejected (current status: ${session.status}).`
+      `يمكن رفض طلبات الجلسات التي في حالة «قيد الانتظار» فقط (الحالة الحالية: ${formatSessionStatusAr(session.status)}).`
     );
   }
 
   const finalReason =
-    reason?.trim() || "Your session request was declined by the workspace Admin.";
+    reason?.trim() || "تم رفض طلب الجلسة من قبل مسؤول مساحة العمل.";
 
   const [updated] = await db
     .update(sessions)
@@ -247,14 +258,14 @@ export async function requestCheckout(sessionId: number, customerId: number) {
     .limit(1);
 
   if (!session) {
-    throw new NotFoundError("Session not found.");
+    throw new NotFoundError("الجلسة غير موجودة.");
   }
   if (session.customerId !== customerId) {
-    throw new ForbiddenError("You can only request checkout for your own session.");
+    throw new ForbiddenError("يمكنك طلب الشيك لجلستك الخاصة فقط.");
   }
   if (session.status !== "ACTIVE") {
     throw new ConflictError(
-      `Checkout can only be requested for an Active session (current status: ${session.status}).`
+      `يمكن طلب الشيك للجلسات النشطة فقط (الحالة الحالية: ${formatSessionStatusAr(session.status)}).`
     );
   }
 
@@ -315,11 +326,11 @@ export async function endSession(sessionId: number, adminId: number) {
       .limit(1);
 
     if (!session) {
-      throw new NotFoundError("Session not found.");
+      throw new NotFoundError("الجلسة غير موجودة.");
     }
     if (session.status !== "ACTIVE") {
       throw new ConflictError(
-        `Session is already ${session.status} and cannot be ended.`
+        `الجلسة في حالة «${formatSessionStatusAr(session.status)}» بالفعل ولا يمكن إنهاؤها.`
       );
     }
 
@@ -331,7 +342,7 @@ export async function endSession(sessionId: number, adminId: number) {
 
     if (!bill) {
       throw new ConflictError(
-        "Cannot end session before the final bill is generated and cash payment is confirmed (BR-16, BR-23)."
+        "لا يمكن إنهاء الجلسة قبل إصدار الفاتورة النهائية وتأكيد الدفع النقدي (BR-16، BR-23)."
       );
     }
 
@@ -348,7 +359,7 @@ export async function endSession(sessionId: number, adminId: number) {
 
     if (!confirmedPayment) {
       throw new ConflictError(
-        "Cash payment must be Confirmed by Admin before ending this session (BR-16, BR-23)."
+        "يجب تأكيد الدفع النقدي من قبل الأدمن قبل إنهاء هذه الجلسة (BR-16، BR-23)."
       );
     }
 

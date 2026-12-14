@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -15,6 +16,16 @@ import { toast } from "sonner";
 import { apiFetch, ApiClientError } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { formatCurrency, formatTimeOnly } from "@/lib/utils";
 
@@ -67,6 +78,9 @@ interface TableSummary {
 
 export default function AdminOverviewPage() {
   const queryClient = useQueryClient();
+  const [rejectTarget, setRejectTarget] = useState<AdminSessionRow | null>(null);
+  const [rejectReason, setRejectReason] = useState("");
+  const [busyId, setBusyId] = useState<number | null>(null);
 
   const { data: report } = useQuery({
     queryKey: ["admin", "reports", 14],
@@ -88,6 +102,7 @@ export default function AdminOverviewPage() {
   });
 
   async function quickApprove(sessionId: number) {
+    setBusyId(sessionId);
     try {
       await apiFetch(`/api/sessions/${sessionId}/approve`, { method: "POST" });
       toast.success(`تمت الموافقة على الجلسة #${sessionId} وبدأ العداد.`);
@@ -95,19 +110,29 @@ export default function AdminOverviewPage() {
       queryClient.invalidateQueries({ queryKey: ["tables"] });
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "تعذرت الموافقة على الجلسة.");
+    } finally {
+      setBusyId(null);
     }
   }
 
-  async function quickReject(sessionId: number) {
+  async function handleRejectSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!rejectTarget) return;
+    setBusyId(rejectTarget.sessionId);
     try {
-      await apiFetch(`/api/sessions/${sessionId}/reject`, {
+      await apiFetch(`/api/sessions/${rejectTarget.sessionId}/reject`, {
         method: "POST",
-        body: JSON.stringify({ reason: "تم رفض الطلب من لوحة النظرة العامة." }),
+        body: JSON.stringify({ reason: rejectReason.trim() || undefined }),
       });
-      toast.info(`تم رفض طلب الجلسة #${sessionId}.`);
+      toast.info(`تم رفض طلب الجلسة #${rejectTarget.sessionId} وإبلاغ العميل.`);
+      setRejectTarget(null);
+      setRejectReason("");
       queryClient.invalidateQueries({ queryKey: ["admin"] });
+      queryClient.invalidateQueries({ queryKey: ["tables"] });
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "تعذر رفض الجلسة.");
+    } finally {
+      setBusyId(null);
     }
   }
 
@@ -248,6 +273,7 @@ export default function AdminOverviewPage() {
                         type="button"
                         size="sm"
                         variant="default"
+                        disabled={busyId === req.sessionId}
                         onClick={() => quickApprove(req.sessionId)}
                       >
                         <Check size={14} weight="regular" aria-hidden="true" />
@@ -257,7 +283,11 @@ export default function AdminOverviewPage() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={() => quickReject(req.sessionId)}
+                        disabled={busyId === req.sessionId}
+                        onClick={() => {
+                          setRejectTarget(req);
+                          setRejectReason("");
+                        }}
                       >
                         <X size={14} weight="regular" aria-hidden="true" />
                         <span>رفض</span>
@@ -315,6 +345,58 @@ export default function AdminOverviewPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Dialog
+        open={Boolean(rejectTarget)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRejectTarget(null);
+            setRejectReason("");
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              رفض طلب الجلسة #{rejectTarget?.sessionId}
+            </DialogTitle>
+            <DialogDescription>
+              سيتم إخطار العميل ({rejectTarget?.customer.name}) على طاولة رقم{" "}
+              {rejectTarget?.table.tableNumber} فورا. لن يتم بدء عداد وقت أو إصدار فاتورة.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleRejectSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="overview-reject-reason">سبب الرفض (اختياري)</Label>
+              <Input
+                id="overview-reject-reason"
+                placeholder="مثال: الطاولة محجوزة للصيانة حاليا"
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+              />
+            </div>
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setRejectTarget(null);
+                  setRejectReason("");
+                }}
+              >
+                إلغاء
+              </Button>
+              <Button
+                type="submit"
+                variant="destructive"
+                disabled={busyId !== null}
+              >
+                تأكيد الرفض
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

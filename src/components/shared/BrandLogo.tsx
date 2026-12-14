@@ -18,7 +18,7 @@ export interface BrandLogoProps {
 
 const SIZE_MAP = {
   sm: "h-8 w-8",
-  md: "h-9 w-9",
+  md: "h-8 w-8 sm:h-9 sm:w-9",
   lg: "h-12 w-12",
 } as const;
 
@@ -108,14 +108,14 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5 min-w-0", className)}>
+    <span className={cn("inline-flex items-center gap-2 sm:gap-2.5 min-w-0", className)}>
       <BrandMark size={size} />
       {showText && (
         <span className="flex flex-col min-w-0">
-          <span className="font-display text-base sm:text-lg font-bold leading-tight tracking-tight text-foreground whitespace-nowrap">
+          <span className="font-display text-sm sm:text-lg font-bold leading-tight tracking-tight text-foreground whitespace-nowrap">
             {mobileTitle && mobileTitle !== title ? (
               <>
-                <span className="sm:hidden">{mobileTitle}</span>
+                <span className="max-[359px]:hidden sm:hidden">{mobileTitle}</span>
                 <span className="hidden sm:inline">{title}</span>
               </>
             ) : (

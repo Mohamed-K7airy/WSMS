@@ -28,7 +28,7 @@ export async function registerCustomer(
   ]);
 
   if (existingCustomer.length > 0 || existingAdmin.length > 0) {
-    throw new ConflictError("An account with this email address already exists.");
+    throw new ConflictError("يوجد حساب مسجل بهذا البريد الإلكتروني بالفعل.");
   }
 
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -67,7 +67,7 @@ export async function loginUser(input: LoginInput): Promise<AuthTokenPayload> {
   if (admin) {
     const valid = await bcrypt.compare(input.password, admin.passwordHash);
     if (!valid) {
-      throw new UnauthorizedError("Invalid email or password.");
+      throw new UnauthorizedError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
     }
     const payload: AuthTokenPayload = {
       userId: admin.adminId,
@@ -89,7 +89,7 @@ export async function loginUser(input: LoginInput): Promise<AuthTokenPayload> {
   if (customer) {
     const valid = await bcrypt.compare(input.password, customer.passwordHash);
     if (!valid) {
-      throw new UnauthorizedError("Invalid email or password.");
+      throw new UnauthorizedError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
     }
     const payload: AuthTokenPayload = {
       userId: customer.customerId,
@@ -101,7 +101,7 @@ export async function loginUser(input: LoginInput): Promise<AuthTokenPayload> {
     return payload;
   }
 
-  throw new UnauthorizedError("Invalid email or password.");
+  throw new UnauthorizedError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
 }
 
 export async function getUserProfile(auth: AuthTokenPayload) {
@@ -118,7 +118,7 @@ export async function getUserProfile(auth: AuthTokenPayload) {
       .limit(1);
 
     if (!admin) {
-      throw new AppError("Admin account not found.", 404, "NOT_FOUND");
+      throw new AppError("حساب الأدمن غير موجود.", 404, "NOT_FOUND");
     }
     return { ...admin, role: "ADMIN" as const };
   }
@@ -136,7 +136,7 @@ export async function getUserProfile(auth: AuthTokenPayload) {
     .limit(1);
 
   if (!customer) {
-    throw new AppError("Customer account not found.", 404, "NOT_FOUND");
+    throw new AppError("حساب العميل غير موجود.", 404, "NOT_FOUND");
   }
   return { ...customer, role: "CUSTOMER" as const };
 }

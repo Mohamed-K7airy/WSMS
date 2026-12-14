@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
+import { resolvePublicOrigin, sanitizeNextPath } from "@/lib/origin";
 
 const AUTH_COOKIE_NAME = "swms_session";
 
@@ -33,39 +34,40 @@ async function getRoleFromRequest(
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const role = await getRoleFromRequest(request);
+  const origin = resolvePublicOrigin(request);
 
   // Protect Admin Dashboard routes (BR-18, NFR-01)
   if (pathname.startsWith("/admin")) {
     if (!role) {
-      const loginUrl = new URL("/login", request.url);
+      const loginUrl = new URL("/login", origin);
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
     if (role !== "ADMIN") {
-      return NextResponse.redirect(new URL("/portal", request.url));
+      return NextResponse.redirect(new URL("/portal", origin));
     }
   }
 
   // Protect Customer Portal routes
   if (pathname.startsWith("/portal")) {
     if (!role) {
-      const loginUrl = new URL("/login", request.url);
+      const loginUrl = new URL("/login", origin);
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
     if (role !== "CUSTOMER") {
-      return NextResponse.redirect(new URL("/admin", request.url));
+      return NextResponse.redirect(new URL("/admin", origin));
     }
   }
 
   // Redirect already authenticated users away from /login and /register
   if ((pathname === "/login" || pathname === "/register") && role) {
-    const nextParam = request.nextUrl.searchParams.get("next");
-    if (nextParam && nextParam.startsWith("/")) {
-      return NextResponse.redirect(new URL(nextParam, request.url));
+    const safeNext = sanitizeNextPath(request.nextUrl.searchParams.get("next"));
+    if (safeNext) {
+      return NextResponse.redirect(new URL(safeNext, origin));
     }
     return NextResponse.redirect(
-      new URL(role === "ADMIN" ? "/admin" : "/portal", request.url)
+      new URL(role === "ADMIN" ? "/admin" : "/portal", origin)
     );
   }
 

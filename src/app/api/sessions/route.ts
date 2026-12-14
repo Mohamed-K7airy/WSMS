@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, requireCustomer } from "@/lib/auth";
-import { handleApiError } from "@/lib/errors";
+import { handleApiError, parseJsonBody } from "@/lib/errors";
 import { requestSessionSchema } from "@/lib/validators";
 import {
   listAllSessionsForAdmin,
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: Request) {
   try {
     const customer = await requireCustomer();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = requestSessionSchema.parse(body);
     const session = await requestSession(customer.userId, parsed.qrCode);
     return NextResponse.json({ session }, { status: 201 });

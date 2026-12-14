@@ -12,7 +12,7 @@ export async function POST(
     const { id } = await context.params;
     const sessionId = Number.parseInt(id, 10);
     if (!Number.isFinite(sessionId)) {
-      throw new AppError("Invalid session ID.", 400);
+      throw new AppError("رقم الجلسة غير صالح.", 400);
     }
     const session = await endSession(sessionId, admin.userId);
     return NextResponse.json({ session }, { status: 200 });

@@ -10,8 +10,6 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "ok",
-        database: "connected",
-        uptimeSeconds: Math.floor(process.uptime()),
         timestamp: new Date().toISOString(),
       },
       { status: 200 }
@@ -21,7 +19,6 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "error",
-        database: "disconnected",
         timestamp: new Date().toISOString(),
       },
       { status: 503 }
